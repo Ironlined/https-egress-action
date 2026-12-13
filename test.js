@@ -1,0 +1,11 @@
+const {validate,read}=require('./check');
+const assert=require('node:assert/strict');
+const w={source:'10.20.0.0/24',hosts:['api.example.org'],mode:'observe'};
+const test=(list,hosts=[])=>validate(JSON.stringify({workloads:list}),hosts);
+assert.equal(test([w],w.hosts),1);
+assert.equal(test([w,{...w,source:'192.168.0.0/24',mode:'enforce'}]),2);
+for(const changes of [{source:'10.0.0.1/24'},{source:'8.0.0.0/8'},{hosts:['*.example.org']},{mode:'enforced'},{hosts:['1.1.1.1']},{hosts:['UPPER.com']},{extra:true}]) assert.throws(()=>test([{...w,...changes}]));
+assert.throws(()=>test([w,w]));
+assert.throws(()=>test([w],['cdn.example.org']));
+assert.throws(()=>read(__dirname,'../policy.json'));
+console.log('Policy checks passed');

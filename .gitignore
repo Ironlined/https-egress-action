@@ -1,0 +1,7 @@
+vendor/
+.terraform/
+*.tfstate*
+*.tfvars*
+gateway.json
+.env
+*.tfplan

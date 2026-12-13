@@ -1,0 +1,16 @@
+name: Ironlined HTTPS Egress Policy Check
+description: Check a private IPv4 workload policy and required HTTPS destinations offline.
+author: Ironlined
+branding:
+  icon: shield
+  color: blue
+inputs:
+  policy:
+    description: Relative path within the checkout to a JSON policy.
+    default: policy.json
+  required:
+    description: Exact hostnames required on every workload, one per line.
+    default: ''
+runs:
+  using: node24
+  main: check.js
