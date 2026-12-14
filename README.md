@@ -2,6 +2,16 @@
 
 Validate the JSON file produced by the [policy builder](https://ironlined.dev/https-allowlist.html) or [Terraform module](https://github.com/Ironlined/terraform-aws-https-egress). Runs locally without AWS credentials, outbound requests or third-party packages. The workflow must check out your repository first.
 
+## Check a local policy with Node.js
+
+Use Node.js 20 or newer. From a checkout of this repository, save the sample below as `policy.json` or use your own policy. The CLI needs no added packages. Pass any hostnames that must appear in every workload rule after the relative path.
+
+```sh
+node cli.js policy.json api.example.org
+```
+
+Exit 0 indicates a valid policy with the required names. Exit 1 indicates invalid input or a missing destination. Exit 2 indicates a missing filename. The CLI never changes your network. To verify traffic, [run the isolated AWS evaluation](https://ironlined.dev/gateway-quickstart.html#launch). AWS charges apply.
+
 ## Check a policy on demand
 
 Save this as `.github/workflows/check-egress.yml` on the default branch and put `policy.json` in the repository root. In Actions, select **Check HTTPS egress** and **Run workflow**. The optional `required` input applies to every network.
