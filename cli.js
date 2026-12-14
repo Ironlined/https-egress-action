@@ -9,7 +9,7 @@ if (!file || ['-h','--help'].includes(file)) {
 } else {
   try {
     const count = validate(read(process.cwd(),file),hosts);
-    console.log('Policy passed for %d workloads. Verify routing and enforcement separately.',count);
+    console.log('Policy passed for %d %s. Verify routing and enforcement separately.', count, count === 1 ? 'workload' : 'workloads');
   } catch {
     console.error('Cannot validate this policy. Check the file path, JSON, CIDRs and required hostnames.');
     process.exitCode = 1;
