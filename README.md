@@ -4,7 +4,13 @@ Validate the JSON file produced by the [policy builder](https://ironlined.dev/ht
 
 ## Check a local policy with Node.js
 
-Use Node.js 20 or newer. From a checkout of this repository, save the sample below as `policy.json` or use your own policy. The CLI needs no added packages. Pass any hostnames that must appear in every workload rule after the relative path.
+With the npm package installed, run `ironlined-egress-check policy.json api.example.org`. An offline test needs just a policy file and Node.js. Save this example as `policy.json` in the current directory.
+
+```json
+{"workloads":[{"source":"10.0.1.0/24","mode":"observe","hosts":["api.example.org"]}]}
+```
+
+Use Node.js 20 or newer. From a checkout of this repository, you can also run the command directly. The CLI needs no added packages. Pass any hostnames that must appear in every workload rule after the relative path.
 
 ```sh
 node cli.js policy.json api.example.org
@@ -33,12 +39,6 @@ jobs:
           policy: policy.json
           required: |
             api.example.org
-```
-
-Sample policy.json
-
-```json
-{"workloads":[{"source":"10.20.10.0/24","mode":"observe","hosts":["api.example.org"]}]}
 ```
 
 Run the sample once, then change only the required hostname in the workflow to `missing.example.org`. The second run should fail. Restore the expected host before using a real policy. [Compare AWS domain filtering options](https://ironlined.dev/vpc-domain-filtering.html#choices).
